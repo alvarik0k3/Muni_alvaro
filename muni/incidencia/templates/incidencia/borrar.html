@@ -1,0 +1,14 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Borrar Incidencia</h1>
+<p>{{obj.nombre}} - {{obj.get_estado_display}} - {{obj.timestamp}}</p>
+
+<form action="/incidencia/borrar/{{obj.id}}" method="post">{%csrf_token%}
+    <button>Borrar</button>
+</form>
+<a href="/incidencia/">Volver</a>
+
+
+
+{%endblock content%}

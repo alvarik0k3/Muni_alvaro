@@ -1,0 +1,54 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Detalle de Incidencia</h1>
+
+<h2>Información General</h2>
+<p><strong>Nombre:</strong> {{obj.nombre}}</p>
+<p><strong>Estado:</strong> {{obj.get_estado_display}}</p>
+<p><strong>Departamento:</strong> {{obj.departamento.nombre}}</p>
+<p><strong>Territorial:</strong> {{obj.territorial.nombre}}</p>
+<p><strong>Cuadrilla:</strong> {{obj.cuadrilla.nombre}}</p>
+<p><strong>Fecha:</strong> {{obj.timestamp}}</p>
+
+<h2>Encuesta</h2>
+{%if encuesta%}
+    <p><strong>Descripción:</strong> {{encuesta.descripcion}}</p>
+    <p><strong>Ubicación:</strong> {{encuesta.ubicacion}}</p>
+    <p><strong>Prioridad:</strong> {{encuesta.get_prioridad_display}}</p>
+{%else%}
+    <p>No hay encuesta registrada</p>
+    <a href="/incidencia/crear-encuesta/{{obj.id}}">Crear Encuesta</a>
+{%endif%}
+
+<h2>Multimedia</h2>
+{%if multimedia%}
+    {%for media in multimedia%}
+        {%if media.imagen%}
+            <p><strong>Imagen:</strong> <img src="{{media.imagen.url}}" width="200"></p>
+        {%endif%}
+        {%if media.video%}
+            <p><strong>Video:</strong> <a href="{{media.video.url}}">Ver Video</a></p>
+        {%endif%}
+    {%endfor%}
+{%else%}
+    <p>No hay multimedia registrada</p>
+    <a href="/incidencia/agregar-multimedia/{{obj.id}}">Agregar Multimedia</a>
+{%endif%}
+
+<h2>Resolución</h2>
+{%if resolucion%}
+    <p><strong>Descripción:</strong> {{resolucion.descripcion}}</p>
+    <p><strong>Cuadrilla:</strong> {{resolucion.cuadrilla.nombre}}</p>
+    <p><strong>Fecha:</strong> {{resolucion.timestamp}}</p>
+    {%if resolucion.imagen%}
+        <p><strong>Evidencia:</strong> <img src="{{resolucion.imagen.url}}" width="200"></p>
+    {%endif%}
+{%else%}
+    <p>No hay resolución registrada</p>
+    <a href="/incidencia/crear-resolucion/{{obj.id}}">Crear Resolución</a>
+{%endif%}
+
+<a href="/incidencia/">Volver</a>
+
+{%endblock content%}

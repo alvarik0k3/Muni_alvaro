@@ -1,0 +1,15 @@
+
+
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Crear Direccion</h1>
+<p>si crea una direccion debe asociarle un jefe</p>
+
+<form action="{%url 'direccion:crear'%}" method="post">{%csrf_token%}
+    {{form.as_p}}
+    <button type="submit"> Crear direccion</button>
+</form>
+<a href="/direccion/">Volver</a>
+
+{%endblock content%}

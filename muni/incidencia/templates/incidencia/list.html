@@ -1,0 +1,28 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Incidencias</h1>
+<p>para gestionar cuadrillas y departamentos visitar <a href="/SECPLA/gestion_usuario"> gestion usuario</a></p>
+
+<form action="" method="post">{%csrf_token%}
+    <table>
+        <th>Nombre</th><th>Estado</th><th>Departamento</th><th>Territorial</th><th>Cuadrilla</th><th>Fecha</th><th>acciones</th>
+        {%for incidencia in incidencias%}
+        {%if incidencia.is_active%}
+        <tr>
+            <td>{{incidencia.nombre}}</td><td>{{incidencia.get_estado_display}}</td><td>{{incidencia.departamento.nombre}}</td>
+            <td>{{incidencia.territorial.nombre}}</td><td>{{incidencia.cuadrilla.nombre}}</td><td>{{incidencia.timestamp}}</td>
+            <td>
+                <a href="/incidencia/detalle/{{incidencia.id}}">Ver</a>
+                <a href="/incidencia/update/{{incidencia.id}}">Editar</a>
+                <a href="/incidencia/borrar/{{incidencia.id}}">Borrar</a>
+            </td>
+        </tr>
+        {%endif%}
+        {%endfor%}
+    </table>
+</form>
+
+<a href="/incidencia/crear/">Crear Incidencia</a>
+
+{%endblock content%}

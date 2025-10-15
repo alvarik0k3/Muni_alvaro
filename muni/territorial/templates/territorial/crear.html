@@ -1,0 +1,10 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<form action="" method="post">{%csrf_token%}
+    {{form.as_p}}
+    <button type="submit">crear</button>
+
+</form>
+<a href="/territorial/">Volver</a>
+{%endblock content%}

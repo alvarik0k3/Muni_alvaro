@@ -1,0 +1,28 @@
+
+
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Departamentos</h1>
+
+<p>no olvide para asignar o editar el trabajador a cargo de la departamento visitar <a href="/secpla/gestion_usuario"> gesion usuario</a></p>
+
+
+
+<form action="" method="post">{%csrf_token%}
+    <table>
+        <th>Departamento</th><th>Trabajador a cargo</th><th>telefono</th><th>email</th><th>Direccion</th><th>acciones</th>
+        {%for departamento in departamentos%}
+        {%if departamento.is_active%}
+        <tr><td>{{departamento.nombre}}</td><td>{{departamento.user.name}} {{departamento.user.last_name}}</td><td>  {{departamento.user.phone}} </td>
+            <td>  {{departamento.user.user.email}} </td><td>{{departamento.direccion.nombre}}</td><td> <a href="/departamento/borrar/{{departamento.id}}">Borrar</a>       <a href="/departamento/update/{{departamento.id}}">Editar</a></td></tr>
+        {%endif%}    
+
+        {%endfor%}
+    </table>
+
+</form>
+
+<a href="/departamento/crear"> Crear departamento</a>
+
+{%endblock content%}

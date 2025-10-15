@@ -1,0 +1,26 @@
+
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Gestion SECPLA</h1>
+<P>este modulo sirve para ver,editar ,asignar rol, rechazar a usuarios</P>
+
+<form action="" method="post"> {%csrf_token%}
+    <table>
+        <th>nombre</th><th>apellido</th><th>celular</th><th>email</th><th>rol</th><th>accion</th>
+        {%for usuario in user%}
+            {%if usuario.user.is_active%}
+                <tr>
+                <td>{{usuario.name}}</td><td>{{usuario.last_name}}</td><td>{{usuario.phone}}</td><td>{{usuario.user.email}}</td><td>{{usuario.grupo.name}}</td>
+                <td><button type="submit" name="editar" value="{{usuario.id}}">editar</button><button type="submit" name="borrar" value="{{usuario.id}}">borrar</button></td>
+                </tr>
+            {%endif%}
+        {%endfor%}
+    </table>
+    <button type="submit" name="accion" value="crear"> Crear</button>
+</form>
+
+
+<a href="/secpla/">Volver</a>
+
+{%endblock content%}

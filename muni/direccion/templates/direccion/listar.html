@@ -1,0 +1,31 @@
+
+
+
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Direcciones creadas</h1>
+<p>no olvide para asignar o editar el trabajador a cargo de la direccion visitar <a href="/SECPLA/gestion_usuario"> gesion usuario</a></p>
+
+
+
+<form action="" method="post">{%csrf_token%}
+    <table>
+        <th>Direccion</th><th>Trabajador a cargo</th><th>telefono</th><th>email</th><th>acciones</th>
+        {%for direccion in direcciones%}
+        {%if direccion.is_active%}
+        <tr><td>{{direccion.nombre}}</td><td>{{direccion.user.name}} {{direccion.user.last_name}}</td><td>  {{direccion.user.phone}} </td>
+            <td>  {{direccion.user.user.email}} </td><td> <a href="/direccion/borrar/{{direccion.id}}">Borrar</a>       <a href="/direccion/editar/{{direccion.id}}">Editar</a></td></tr>
+        {%endif%}    
+
+        {%endfor%}
+    </table>
+
+</form>
+
+<a href="/direccion/crear/"> Crear Direccion</a>
+
+
+
+
+{%endblock content%}

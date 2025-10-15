@@ -1,0 +1,18 @@
+<h1>Municipalidad de Puente Alto</h1>
+
+{%if not user%}
+<a href="/registrar/">registrarse</a>
+<a href="/login/">iniciar sesion</a>
+{%else%}
+<p>rol: {{request.user.perfil.grupo.name}}</p>
+<h4>bienvenido {{nombre}}</h4>
+<ul>
+    <li><a href="/secpla/">SECPLA</a></li>
+    <li><a href="/direccion/">Direccion</a></li>
+    <li><a href="/departamento/">Departamento</a></li>
+    <li><a href="/cuadrilla/">Cuadrilla</a></li>
+    <li><a href="/territorial/">Territorial</a></li>
+    <li><a href="/incidencia/">Incidencia</a></li>
+</ul>
+<a href="/logout/"> cerrar sesion</a>
+{%endif%}

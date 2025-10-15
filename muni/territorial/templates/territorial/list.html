@@ -1,0 +1,23 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Territoriales</h1>
+<form action="" method="post">{%csrf_token%}
+    <table>
+        <th>nombre </th><th>celular</th><th>email</th><th>accion</th>
+        {%for territorial in territoriales%}
+            {%if territorial.is_active%}
+                <tr>
+                    <td>{{territorial.user.name}} {{territorial.user.last_name}}</td><td>{{territorial.user.phone}}</td><td>{{territorial.user.user.email}}</td>
+                    <td><a href="/territorial/update/{{territorial.id}}/">Editar</a>   <a href="/territorial/borrar/{{territorial.id}}/">Borrar</a></td>
+
+                </tr>
+            {%endif%}
+        {%endfor%}
+    </table>
+<a href="/territorial/crear/">Crear</a>
+</form>
+
+
+
+{%endblock content%}

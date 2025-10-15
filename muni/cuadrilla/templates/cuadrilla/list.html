@@ -1,0 +1,22 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Cuadrilla</h1>
+<a href="/SECPLA/gestion_usuario">Gestion Usuario</a>
+<form action=""method='post'>{%csrf_token%}
+    <table>
+        <th>Cuadrilla</th><th>trabajador de la cuadrilla</th><th>numero</th><th>email</th><th>Departamento</th><th>accion</th>
+        {%for cuadrilla in cuadrillas%}
+            {%if cuadrilla.is_active%}
+                <tr>
+                    <td>{{cuadrilla.nombre}}</td><td>{{cuadrilla.user.name}} {{cuadrilla.user.last_name}}</td><td>{{cuadrilla.user.phone}}</td>
+                    <td>{{cuadrilla.user.user.email}}</td><td>{{cuadrilla.departamento.nombre}}</td><td><a href="/cuadrilla/borrar/{{cuadrilla.id}}">Borrar</a>    <a href="/cuadrilla/editar/{{cuadrilla.id}}">Editar</a></td>
+                </tr>
+            {%endif%}
+        {%endfor%}
+    </table>
+</form>
+<a href="/cuadrilla/crear/">Crear Cuadrilla</a>
+
+
+{%endblock content%}

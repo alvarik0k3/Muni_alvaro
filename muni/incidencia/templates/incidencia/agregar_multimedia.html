@@ -1,0 +1,12 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Agregar Multimedia a {{incidencia.nombre}}</h1>
+
+<form action="" method="post" enctype="multipart/form-data">{%csrf_token%}
+    {{form.as_p}}
+    <button type="submit">Agregar Multimedia</button>
+</form>
+<a href="/incidencia/detalle/{{incidencia.id}}">Volver</a>
+
+{%endblock content%}

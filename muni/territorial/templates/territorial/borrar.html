@@ -1,0 +1,15 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Borrar Territorial</h1>
+{{obj.user.name}} {{obj.user.last_name}} {{obj.user.user.email}}
+
+<form action="" method="post">{%csrf_token%}
+    <button type="submit">
+        Borrar
+    </button>
+
+</form>
+<a href="/territorial/">Volver</a>
+
+{%endblock content%}

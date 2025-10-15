@@ -1,0 +1,13 @@
+{%extends 'muni/base.html'%}
+
+{%block content%}
+    <h1>Borrar cuadrilla</h1>
+    <p>estas seguro que quieres borrar la siguieten cuadrilla?</p>
+    <p>{{obj.nombre}} del departamento de {{obj.departamento.nombre}}</p>
+    <form action="" method="post">{%csrf_token%}
+        <button type="submit">SI</button>
+
+    </form>
+    <a href="/cuadrilla/">Volver</a>
+
+{%endblock content%}

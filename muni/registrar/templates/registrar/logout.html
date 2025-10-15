@@ -1,0 +1,8 @@
+
+<a href="/home">home</a>
+
+<p>estas seguro que quieres cerrar sesion?</p>
+<h1>{{request.user.perfil.name}}</h1>
+<form action="/logout/" method="post">{%csrf_token%}
+    <button type="submit">SI</button>
+</form>

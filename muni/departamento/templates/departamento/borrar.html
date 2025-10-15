@@ -1,0 +1,15 @@
+
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Borrar departamento</h1>
+<p>{{departamento.nombre}}-{{departamento.user}}-{{departamento.direccion}} </p>
+
+<form action="/departamento/borrar/{{departamento.id}}" method="post">{%csrf_token%}
+    <button>Borrar</button>
+</form>
+<a href="/departamento/">Volver</a>
+
+
+
+{%endblock content%}

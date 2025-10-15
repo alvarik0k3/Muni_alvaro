@@ -1,0 +1,16 @@
+
+
+{%extends 'muni/base.html'%}
+
+{%block content%}
+<h1>Crear departamento</h1>
+<p>si crea una departamento debe asociarle un jefe</p>
+
+<form action="{%url 'departamento:crear'%}" method="post">{%csrf_token%}
+    {{form.as_p}}
+    <button type="submit"> Crear departamento</button>
+</form>
+<a href="/departamento/">Voler</a>
+
+
+{%endblock content%}
